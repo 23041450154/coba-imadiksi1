@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Detail Pengumuman — IMADIKSI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body class="font-sans text-gray-800 bg-white">
+  <header class="bg-white shadow-sm p-4">
+    <div class="max-w-6xl mx-auto px-4"> <a href="pengumuman.html" class="text-brand-700 font-semibold">← Kembali ke Pengumuman</a></div>
+  </header>
+  <main class="max-w-6xl mx-auto p-4">
+    <div id="detail-root" class="mt-6"></div>
+  </main>
+
+  <script src="data.js"></script>
+  <script>
+    (function(){
+      function qs(key) { const params = new URLSearchParams(location.search); return params.get(key); }
+      const id = qs('id');
+      const root = document.getElementById('detail-root');
+      if (!id) { root.innerHTML = '<p class="text-sm text-red-600">ID pengumuman tidak disediakan.</p>'; return; }
+      if (typeof PENGUMUMAN === 'undefined') { root.innerHTML = '<p class="text-sm text-gray-600">Tidak ada data pengumuman.</p>'; return; }
+      const list = PENGUMUMAN.slice().sort((a,b) => new Date(b.tanggal) - new Date(a.tanggal));
+      const idx = list.findIndex(x => x.id === id);
+      if (idx === -1) { root.innerHTML = '<p class="text-sm text-red-600">Pengumuman tidak ditemukan.</p>'; return; }
+      const p = list[idx];
+
+      const attachHtml = (p.lampiran && p.lampiran.type === 'image') ? `<img src="${p.lampiran.url}" alt="${p.judul}" class="w-full h-64 object-cover rounded-md" />` : (p.lampiran && p.lampiran.type === 'file' ? `<p class="text-sm text-gray-600">Lampiran: <a href="${p.lampiran.url}" target="_blank" class="text-brand-700 underline">Buka file</a></p>` : '');
+
+      root.innerHTML = `
+        <article id="announce-article" class="p-6 border rounded-lg bg-white shadow-sm opacity-0 translate-y-2">
+          <h1 class="text-2xl font-bold text-brand-700">${p.judul}</h1>
+          <p class="text-sm text-gray-600 mt-1">${new Date(p.tanggal).toLocaleDateString('id-ID')}</p>
+          <div class="mt-4 text-gray-700">${p.isi}</div>
+          <div class="mt-4">${attachHtml}</div>
+          <div class="mt-6 flex justify-between items-center">
+            <a href="pengumuman.html" class="text-sm text-gray-600">Kembali</a>
+            <div>
+              <a id="prev-link" class="inline-block mr-2 border px-3 py-1 rounded-md text-sm text-gray-700">Sebelumnya</a>
+              <a id="next-link" class="inline-block bg-brand-500 text-white px-3 py-1 rounded-md text-sm">Baca pengumuman selanjutnya →</a>
+            </div>
+          </div>
+        </article>
+      `;
+
+      const prev = (idx - 1 + list.length) % list.length;
+      const next = (idx + 1) % list.length;
+      const prevLink = document.getElementById('prev-link');
+      const nextLink = document.getElementById('next-link');
+      prevLink.href = `pengumuman-detail.html?id=${encodeURIComponent(list[prev].id)}`;
+      nextLink.href = `pengumuman-detail.html?id=${encodeURIComponent(list[next].id)}`;
+        // apply fade-in using JS so styling is JS-driven per request
+        const articleEl = document.getElementById('announce-article');
+        if (articleEl) {
+          // allow next tick for initial render then add class to animate
+          requestAnimationFrame(() => {
+            articleEl.classList.remove('opacity-0', 'translate-y-2');
+            articleEl.classList.add('transition-all', 'duration-300', 'opacity-100', 'translate-y-0');
+          });
+        }
+
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+/* Custom styles for IMADIKSI site */
+:root { --overlay: rgba(12,6,0,0.35); }
+
+/* Hero slideshow container */
+.hero-slideshow { position: relative; overflow: hidden; border-radius: 8px; }
+.hero-slideshow .slides { position: absolute; inset: 0; display: block; }
+.hero-slideshow .slide { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: 0; transform: scale(1.03); transition: opacity 1s ease, transform 8s ease; }
+.hero-slideshow .slide.active { opacity: 1; transform: scale(1); }
+.hero-slideshow .overlay { position: absolute; inset: 0; background: var(--overlay); }
+
+/* ensure hero content sits above slideshow */
+.hero-content { position: relative; z-index: 2; }
+
+/* small accessibility focus helper */
+.user-is-tabbing :focus { outline: 3px solid #f6b834; outline-offset: 2px; }
+
+/* responsive tweaks */
+@media (min-width: 640px) {
+  .hero-slideshow { border-radius: 12px; }
+}
+
+/* Kader carousel styles */
+.kader-carousel { scroll-behavior: smooth; -webkit-overflow-scrolling: touch; }
+.kader-carousel .kader-card { scroll-snap-align: start; flex: 0 0 80%; max-width: 520px; }
+.kader-carousel .kader-card img { width: 100%; height: 220px; object-fit: cover; border-radius: 8px; }
+.no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+@media (min-width: 640px) {
+  .kader-carousel .kader-card { flex: 0 0 48%; }
+}
+
+@media (min-width: 1024px) {
+  .kader-carousel .kader-card { flex: 0 0 30%; }
+}
+
+.menu-link.active {
+  color: #c68600; /* atau gunakan text-brand-500/700 sesuai palette */
+  font-weight: 600;
+}
+
+/* Saat section jadi target anchor atau terfokus, jangan tampilkan outline */
+main section:focus,
+main section:target {
+  outline: none;
+}
+.menu-link:focus {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* Simple loader used on "lihat semua" pages */
+.loader {
+  border-top-color: #c68600;
+  animation: spinner 0.3s linear infinite;
+}
+@keyframes spinner {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Pengumuman card */
+#pengumuman-list article, #pengumuman-all article {
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+#pengumuman-list article:hover, #pengumuman-all article:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+}
+
+/* Ensure 'Baca' buttons in pengumuman page are visible on desktop/web
+   Provide a consistent button style even if Tailwind utilities are missing */
+#pengumuman-list article .mt-3.text-right a,
+#pengumuman-all article .mt-3.text-right a {
+  display: inline-block;
+  background-color: #c68600; /* brand-500 */
+  color: #ffffff !important;
+  padding: .35rem .75rem;
+  border-radius: .375rem;
+  text-decoration: none;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.06);
+  border: 1px solid rgba(0,0,0,0.04);
+}
+
+/* Fallback / helpers for JS-driven fade-in used on pengumuman detail page */
+.opacity-0 { opacity: 0 !important; }
+.opacity-100 { opacity: 1 !important; }
+.translate-y-2 { transform: translateY(.5rem); }
+.translate-y-0 { transform: translateY(0); }
+.transition-all { transition: all .25s ease; }
+.duration-300 { transition-duration: .3s; }
+
+/* Responsive tweaks for pengumuman and modal on small screens */
+@media (max-width: 640px) {
+  /* Make 'Baca' button visible but not stretched: center and inline-block with min-width */
+  #pengumuman-list article .mt-3.text-right,
+  #pengumuman-all article .mt-3.text-right {
+    text-align: center;
+    margin-top: .75rem;
+  }
+  #pengumuman-list article .mt-3.text-right a,
+  #pengumuman-all article .mt-3.text-right a {
+    display: inline-block;
+    width: auto !important;
+    min-width: 120px;
+    padding: .5rem 0.9rem;
+    box-sizing: border-box;
+    white-space: nowrap;
+    text-decoration: none;
+    color: #fff !important;
+    background-color: #c68600; /* brand-500 fallback */
+    border: 1px solid rgba(0,0,0,0.06);
+    box-shadow: 0 6px 14px rgba(0,0,0,0.06);
+    border-radius: .375rem;
+  }
+
+  /* reduce image height for attachments and hero slides on mobile */
+  .kader-carousel .kader-card img,
+  img[class*="object-cover"],
+  #announce-article img {
+    height: 180px !important;
+  }
+
+  /* modal/dialog should cover most of the screen on small devices */
+  /* generic modal wrapper used in script.js is .fixed.inset-0 > .relative */
+  .fixed.inset-0.z-50.flex.items-center.justify-center.p-4 > .relative {
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    border-radius: 0 !important;
+    padding: 1rem !important;
+  }
+  .fixed.inset-0.z-50.flex.items-center.justify-center.p-4 { align-items: flex-start; padding-top: 1rem; }
+}
